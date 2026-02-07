@@ -1,5 +1,6 @@
 #include <iostream>
 #include <chrono>
+#include <iomanip>
 
 // ---------------- Function Definitions ----------------
 int add(int a, int b) {
@@ -36,10 +37,11 @@ int main() {
 
     // End timestamp
     auto end = clock::now();
-    std::chrono::duration<double> elapsed = end - start;
+    std::chrono::duration<double, std::milli> elapsed_ms = end - start;
 
     std::cout << "Program finished.\n";
-    std::cout << "Time taken: " << elapsed.count() << " seconds\n";
+    std::cout << std::fixed << std::setprecision(3);
+    std::cout << "Time taken: " << elapsed_ms.count() << " ms\n";
 
     return 0;
 }
